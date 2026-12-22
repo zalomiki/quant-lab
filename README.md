@@ -110,7 +110,27 @@ reports the active threshold/stop from the process heartbeat. Export metadata
 is filtered by selected model so old exports cannot masquerade as the current
 model. The refreshed strategy still refuses non-dry-run execution.
 
-## Local paper CRM
+## Original cyberjunky FreqUI (primary interface)
+
+Open **http://127.0.0.1:8080** for the original
+[cyberjunky/frequi](https://github.com/cyberjunky/frequi), built without source
+changes from commit `793f888f84471a2430d468e1e8d6285f1d81435f`.
+Dependencies were installed with `pnpm@10.33.2 install --frozen-lockfile` and
+the upstream `pnpm run build` was used. All 105 files from `dist/` were copied
+to `.venv/Lib/site-packages/freqtrade/rpc/api_server/ui/installed/` as instructed
+in the upstream README. Served HTML/JS/CSS hashes matched the build; the temporary
+clone was removed. No worker restart or model changes were needed.
+
+On first use, click **Login** and connect to `http://127.0.0.1:8080` using the
+`api_server.username` and `api_server.password` in local `user_data/config.json`.
+Credentials are not committed. Freqtrade's `.uiversion` marker identifies this
+installation as `cyberjunky`; the UI also displays its source commit.
+This installation lives in the local virtual environment, not in this Git repo;
+recreating `.venv` requires reinstalling the upstream UI. Upstream notes that
+chart timeframe aggregation requires backend extensions; stock 1h views use
+the existing API. The original UI does not include the additional FreqAI monitor.
+
+## Additional local paper CRM
 
 Open **http://127.0.0.1:3000**. Run `start-crm.bat` to install locked npm
 dependencies if needed, build the frontend and serve it. Python must be installed
