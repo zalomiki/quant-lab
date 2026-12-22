@@ -1,0 +1,16 @@
+.venv/
+data/
+models/
+__pycache__/
+*.pyc
+runtime/
+user_data/data/
+user_data/models/
+user_data/logs/
+user_data/*.sqlite*
+reports/cache/
+reports/*.feather
+reports/**/*.feather
+*.log
+graphify-out/
+.unlazy/

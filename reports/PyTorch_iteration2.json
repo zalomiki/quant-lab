@@ -1,0 +1,45 @@
+{
+  "first": {
+    "Trades": 44,
+    "Winrate": 43.18181818181818,
+    "Profit Factor": 0.7991030363517656,
+    "Max Drawdown": 3.4647938127784217,
+    "Total Profit %": -0.9712425751088105
+  },
+  "second": {
+    "Trades": 1,
+    "Winrate": 100.0,
+    "Profit Factor": null,
+    "Max Drawdown": 0.15591232306697567,
+    "Total Profit %": 0.08649290462130477
+  },
+  "threshold": 0.0075,
+  "stoploss": 0.015,
+  "features": [
+    "4h_volume_imbalance14",
+    "1h_relative_strength_btc",
+    "5m_atr14",
+    "1h_momentum_12",
+    "4h_momentum_12",
+    "1h_bb_position20",
+    "4h_bb_width20",
+    "4h_relative_volume20",
+    "4h_momentum_1",
+    "1h_atr14",
+    "1h_volume_imbalance14",
+    "1h_momentum_1",
+    "1h_momentum_3",
+    "4h_relative_strength_btc",
+    "1h_relative_volume20",
+    "hour_cos",
+    "1h_bb_width20",
+    "4h_atr14",
+    "4h_bb_position20",
+    "15m_atr14",
+    "4h_momentum_3",
+    "hour_sin",
+    "15m_bb_width20",
+    "15m_volume_imbalance14"
+  ],
+  "note": "Removed bottom 16 training-gain features; threshold/stop tuning on development only. No holdout tuning."
+}

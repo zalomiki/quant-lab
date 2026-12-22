@@ -1,0 +1,10 @@
+# Tested environment is captured in requirements-lock.txt after smoke checks.
+# TA-Lib MUST use a Windows wheel: pip install --only-binary=TA-Lib -r requirements.in
+freqtrade[freqai]==2026.9
+lightgbm
+catboost
+scikit-learn
+pandas
+ta
+vectorbt
+torch

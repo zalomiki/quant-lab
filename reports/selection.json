@@ -1,0 +1,88 @@
+{
+  "best": "LightGBM",
+  "models": {
+    "LightGBM": {
+      "threshold": 0.004,
+      "stoploss": 0.02,
+      "iteration": 2,
+      "features": [
+        "4h_volume_imbalance14",
+        "1h_relative_strength_btc",
+        "5m_atr14",
+        "1h_momentum_12",
+        "4h_momentum_12",
+        "1h_bb_position20",
+        "4h_bb_width20",
+        "4h_relative_volume20",
+        "4h_momentum_1",
+        "1h_atr14",
+        "1h_volume_imbalance14",
+        "1h_momentum_1",
+        "1h_momentum_3",
+        "4h_relative_strength_btc",
+        "1h_relative_volume20",
+        "hour_cos",
+        "1h_bb_width20",
+        "4h_atr14",
+        "4h_bb_position20",
+        "15m_atr14",
+        "4h_momentum_3",
+        "hour_sin",
+        "15m_bb_width20",
+        "15m_volume_imbalance14"
+      ],
+      "development": {
+        "Trades": 52,
+        "Winrate": 44.230769230769226,
+        "Profit Factor": 0.9221339378174027,
+        "Max Drawdown": 2.275641787880811,
+        "Total Profit %": -0.4132945979234859
+      },
+      "frequency_target_met_on_development": false,
+      "candidate_count": 72
+    },
+    "PyTorch": {
+      "threshold": 0.0025,
+      "stoploss": 0.04,
+      "iteration": 2,
+      "features": [
+        "4h_volume_imbalance14",
+        "1h_relative_strength_btc",
+        "5m_atr14",
+        "1h_momentum_12",
+        "4h_momentum_12",
+        "1h_bb_position20",
+        "4h_bb_width20",
+        "4h_relative_volume20",
+        "4h_momentum_1",
+        "1h_atr14",
+        "1h_volume_imbalance14",
+        "1h_momentum_1",
+        "1h_momentum_3",
+        "4h_relative_strength_btc",
+        "1h_relative_volume20",
+        "hour_cos",
+        "1h_bb_width20",
+        "4h_atr14",
+        "4h_bb_position20",
+        "15m_atr14",
+        "4h_momentum_3",
+        "hour_sin",
+        "15m_bb_width20",
+        "15m_volume_imbalance14"
+      ],
+      "development": {
+        "Trades": 57,
+        "Winrate": 36.84210526315789,
+        "Profit Factor": 0.5965228103033814,
+        "Max Drawdown": 4.284681533034251,
+        "Total Profit %": -2.7258015350115627
+      },
+      "frequency_target_met_on_development": false,
+      "candidate_count": 72
+    }
+  },
+  "selection_basis": "development only; saved predictions, no retraining",
+  "validation_status": "EXPERIMENTAL: previously viewed holdout; no new independent holdout",
+  "development_target_met": false
+}

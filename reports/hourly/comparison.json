@@ -1,0 +1,26 @@
+[
+  {
+    "Variant": "primary",
+    "Trades": 76,
+    "Winrate": 19.736842105263158,
+    "Profit Factor": 0.3267952991603449,
+    "Max Drawdown": 9.218637940594077,
+    "Total Profit %": -9.103878865178118
+  },
+  {
+    "Variant": "regime",
+    "Trades": 42,
+    "Winrate": 16.666666666666664,
+    "Profit Factor": 0.25693349426901907,
+    "Max Drawdown": 7.5007083083006965,
+    "Total Profit %": -6.703254158681682
+  },
+  {
+    "Variant": "full",
+    "Trades": 2,
+    "Winrate": 50.0,
+    "Profit Factor": 1.680121717538783,
+    "Max Drawdown": 0.22559228140885956,
+    "Total Profit %": 0.1534302098953111
+  }
+]

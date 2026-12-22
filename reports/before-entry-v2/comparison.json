@@ -1,0 +1,18 @@
+[
+  {
+    "Model": "LightGBM",
+    "Trades": 2,
+    "Winrate": 100.0,
+    "Profit Factor": null,
+    "Max Drawdown": 0.41690810379156895,
+    "Total Profit %": 0.23668712804183478
+  },
+  {
+    "Model": "PyTorch",
+    "Trades": 2,
+    "Winrate": 50.0,
+    "Profit Factor": 1.4302584235881184,
+    "Max Drawdown": 0.7669964537567076,
+    "Total Profit %": 0.11426525625239936
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "start": "2026-12-22T12:12:12.444991+00:00",
+  "end": "2027-02-12T12:12:12.444991+00:00",
+  "freeze_sha256": "5139d1553aa9346f7fe7fa9833d235019ed81be2859c70cebf410c2878639210",
+  "state": "paper forward observation active",
+  "retraining": "Every 8h, causal rolling 45d; hyperparameters/thresholds frozen",
+  "execution_note": "Live public quotes/Freqtrade simulator; realized slippage is not fixed historical slippage.",
+  "worker_pid": 14220,
+  "worker_verified_at": "2026-12-22T12:30:58.388807+00:00"
+}

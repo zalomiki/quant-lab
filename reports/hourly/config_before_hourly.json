@@ -1,0 +1,140 @@
+{
+  "$schema": "https://schema.freqtrade.io/schema.json",
+  "bot_name": "quant-lab-paper",
+  "initial_state": "running",
+  "dry_run": true,
+  "dry_run_wallet": 10000,
+  "trading_mode": "spot",
+  "max_open_trades": 5,
+  "stake_currency": "USDT",
+  "stake_amount": "unlimited",
+  "tradable_balance_ratio": 0.99,
+  "fiat_display_currency": "USD",
+  "timeframe": "5m",
+  "strategy": "FreqAIStrategy",
+  "freqaimodel": "LabRegressor",
+  "user_data_dir": "C:\\quant-lab\\user_data",
+  "datadir": "C:\\quant-lab\\user_data\\data\\binance",
+  "db_url": "sqlite:///C:/quant-lab/user_data/tradesv3.dryrun.sqlite",
+  "fee": 0.001,
+  "cancel_open_orders_on_exit": true,
+  "unfilledtimeout": {
+    "entry": 10,
+    "exit": 10,
+    "unit": "minutes"
+  },
+  "entry_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "exit_pricing": {
+    "price_side": "other",
+    "use_order_book": true,
+    "order_book_top": 1
+  },
+  "exchange": {
+    "name": "binance",
+    "key": "",
+    "secret": "",
+    "ccxt_config": {
+      "enableRateLimit": true
+    },
+    "ccxt_async_config": {
+      "enableRateLimit": true
+    },
+    "pair_whitelist": [
+      "BTC/USDT",
+      "ETH/USDT",
+      "SOL/USDT",
+      "BNB/USDT",
+      "XRP/USDT"
+    ],
+    "pair_blacklist": []
+  },
+  "pairlists": [
+    {
+      "method": "StaticPairList"
+    }
+  ],
+  "telegram": {
+    "enabled": false,
+    "token": "",
+    "chat_id": ""
+  },
+  "internals": {
+    "process_throttle_secs": 5,
+    "heartbeat_interval": 30
+  },
+  "freqai": {
+    "enabled": true,
+    "identifier": "lab-lightgbm-v1",
+    "train_period_days": 45,
+    "backtest_period_days": 0.3333333333333333,
+    "live_retrain_hours": 8,
+    "expiration_hours": 12,
+    "purge_old_models": 2,
+    "save_backtest_models": true,
+    "activate_tensorboard": false,
+    "data_kitchen_thread_count": 4,
+    "feature_parameters": {
+      "include_timeframes": [
+        "5m",
+        "15m",
+        "1h",
+        "4h"
+      ],
+      "include_corr_pairlist": [
+        "BTC/USDT"
+      ],
+      "include_shifted_candles": 0,
+      "indicator_periods_candles": [
+        20
+      ],
+      "label_period_candles": 12,
+      "buffer_train_data_candles": 0,
+      "shuffle_after_split": false,
+      "principal_component_analysis": false,
+      "DI_threshold": 0,
+      "use_SVM_to_remove_outliers": false
+    },
+    "data_split_parameters": {
+      "test_size": 0,
+      "shuffle": false
+    },
+    "model_training_parameters": {}
+  },
+  "lab": {
+    "model": "LightGBM",
+    "threshold": 0.004,
+    "stoploss": 0.02,
+    "features": [
+      "4h_volume_imbalance14",
+      "1h_relative_strength_btc",
+      "5m_atr14",
+      "1h_momentum_12",
+      "4h_momentum_12",
+      "1h_bb_position20",
+      "4h_bb_width20",
+      "4h_relative_volume20",
+      "4h_momentum_1",
+      "1h_atr14",
+      "1h_volume_imbalance14",
+      "1h_momentum_1",
+      "1h_momentum_3",
+      "4h_relative_strength_btc",
+      "1h_relative_volume20",
+      "hour_cos",
+      "1h_bb_width20",
+      "4h_atr14",
+      "4h_bb_position20",
+      "15m_atr14",
+      "4h_momentum_3",
+      "hour_sin",
+      "15m_bb_width20",
+      "15m_volume_imbalance14"
+    ],
+    "research_slippage_per_side": 0.0005,
+    "validation_status": "EXPERIMENTAL: previously viewed holdout; no new independent holdout"
+  }
+}

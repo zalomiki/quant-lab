@@ -1,0 +1,25 @@
+{
+  "created": "2026-12-22 10:47:26.731772+00:00",
+  "train_days": 45,
+  "retrain_hours": 8,
+  "development": [
+    "2026-10-23 00:00:00+00:00",
+    "2026-11-22 00:00:00+00:00"
+  ],
+  "holdout": [
+    "2026-11-22 00:00:00+00:00",
+    "2026-12-22 00:00:00+00:00"
+  ],
+  "label": "next open to open after 12 five-minute bars",
+  "purge": "label end strictly before deployment",
+  "fee_per_side": 0.001,
+  "slippage_per_side": 0.0005,
+  "capital": 10000,
+  "selection": "development only; holdout never used to tune or select",
+  "device": "cpu",
+  "threads": 4,
+  "entry_revision": "v2",
+  "holdout_is_independent": false,
+  "disclosure": "Historical 30-day interval was inspected in a threshold/stop grid. Reported metrics are retrospective research, not fresh independent OOS.",
+  "revised_selection": "fixed grid selected on development, holdout not used in selection score"
+}
