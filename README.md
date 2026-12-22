@@ -110,6 +110,38 @@ reports the active threshold/stop from the process heartbeat. Export metadata
 is filtered by selected model so old exports cannot masquerade as the current
 model. The refreshed strategy still refuses non-dry-run execution.
 
+## Local paper CRM
+
+Open **http://127.0.0.1:3000**. Run `start-crm.bat` to install locked npm
+dependencies if needed, build the frontend and serve it. Python must be installed
+in `.venv`, and Node/npm must be on PATH. Stop the CRM with Ctrl+C; it does not
+stop or change the trading worker.
+
+Initial API setup: `.venv\Scripts\python.exe configure_crm.py`, then restart
+the paper worker using `hourly_live.py stop` (refuses open positions) and
+`start_dryrun.py`. The launcher layers `user_data/config.json` over the tracked
+root config. This local file contains **only** the authenticated `api_server`
+settings, binds to `127.0.0.1:8080`, allows CORS from localhost:3000, and is
+gitignored. Do not publish it or expose either service to your LAN/Internet.
+API credentials are generated locally and never sent to frontend JavaScript.
+
+The read-only CRM uses real Freqtrade REST balance, positions, paginated trade
+history and analyzed 1h candles. Hourly model metadata supplies training times,
+row counts and the estimate `trained_at + 8h` for the next queue eligibility;
+this is not an exact scheduler promise. Regime and probability validity are
+read from the strategy output, never simulated. `invalid` means FreqAI
+`do_predict != 1`; it is not an eligible signal. Equity is explicitly **realized**
+starting wallet plus closed profit, not mark-to-market equity. No fabricated
+trades, historical OOS performance or demo data are shown. Refresh is 15 seconds;
+API failures display a visible warning. Charts support zoom/pan; the pair
+selector switches between all five pairs. See `crm/REFERENCES.md` for the
+reviewed UI sources and license decisions.
+
+Checks: `npm --prefix crm run build`, `.venv\Scripts\python.exe test_crm.py`,
+and `.venv\Scripts\python.exe test_crm.py live` with both services running.
+The last check also compares model-export hashes saved before this task's
+restart in `runtime/crm_model_hashes.json` and checks unauthenticated API denial.
+
 ## Frozen 1h regime/meta experiment
 
 `hourly.py development` uses only `[2026-09-10, 2026-11-01)` and then writes
